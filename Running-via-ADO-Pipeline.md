@@ -15,7 +15,7 @@ ADO provides the Node.js environment — nothing needs to be installed on any ma
 Copy the sample pipeline file into your repo:
 
 ```
-samples/powerautodocs.pipeline.sample.yml  →  .azuredevops/powerautodocs.yml
+[samples/powerautodocs.pipeline.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/powerautodocs.pipeline.sample.yml)  →  .azuredevops/powerautodocs.yml
 ```
 
 Commit and push this file. You don't need to edit it — all the project-specific values come from pipeline variables set in ADO.
