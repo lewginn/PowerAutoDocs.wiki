@@ -46,10 +46,16 @@ If you have multiple wikis in your project, make sure you're copying the identif
 If you're running PowerAutoDocs locally and publishing to ADO Wiki, create a PAT and set it as an environment variable before running:
 
 1. In ADO, click your profile picture (top right) → **Personal access tokens**
+
+   <!-- screenshot: profile menu with Personal access tokens highlighted -->
+
 2. Click **New Token**
 3. Give it a descriptive name (e.g. `PowerAutoDocs Local`)
 4. Set an appropriate expiry
 5. Under **Scopes**, select **Wiki** → **Read & Write**
+
+   <!-- screenshot: PAT scopes screen with Wiki Read & Write selected -->
+
 6. Click **Create** and copy the token immediately — ADO won't show it again
 
 Then set it in your terminal session:

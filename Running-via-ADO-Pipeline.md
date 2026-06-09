@@ -24,10 +24,16 @@ Commit and push this file. You don't need to edit it — all the project-specifi
 
 1. In your ADO project, go to **Pipelines** in the left nav
 2. Click **New pipeline**
+
+   <!-- screenshot: Pipelines page with New pipeline button highlighted -->
+
 3. Select **Azure Repos Git**
 4. Select your repository
 5. Choose **Existing Azure Pipelines YAML file**
 6. Set the path to `.azuredevops/powerautodocs.yml`
+
+   <!-- screenshot: Existing YAML file path selector -->
+
 7. Click **Continue**, then **Save** (don't run it yet)
 
 ## Step 3 — Add pipeline variables
@@ -47,7 +53,11 @@ To create one:
 5. Under **Scopes**, select **Wiki** → **Read & Write**
 6. Click **Create** and copy the token
 
+   <!-- screenshot: PAT scopes screen with Wiki Read & Write selected -->
+
 Paste the token as the value of `WIKI_PAT` in your pipeline variables. Tick **Keep this value secret**.
+
+<!-- screenshot: pipeline Variables panel with WIKI_PAT added and secret ticked -->
 
 ### Optional
 

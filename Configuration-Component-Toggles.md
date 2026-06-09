@@ -26,24 +26,24 @@ components:
     showCurrentValue: false     # see note below
 ```
 
-## Component reference
+## Available toggles
 
-| Toggle | What it includes |
-|---|---|
-| `tables` | Table schema — columns, types, required flags, custom vs standard |
-| `forms` | Main, Quick Create, and Card forms — tabs, sections, and fields |
-| `views` | Saved views — columns, filter conditions, linked entity joins |
-| `relationships` | 1:N relationships — direction, custom vs OOB, included in the ER diagram |
-| `flows` | Power Automate flows — trigger, nested action tree, Mermaid flowchart |
-| `classicWorkflows` | XAML-based classic workflows — trigger config, condition steps, branch actions |
-| `plugins` | Plugin assemblies — assembly metadata, step registrations, entity/message/stage bindings |
-| `webResources` | JavaScript web resources — function index, namespace, JSDoc, optional AI summaries |
-| `securityRoles` | Security roles — privilege matrix per entity for all 8 operations |
-| `globalChoices` | Solution-level option sets — values, labels, hidden flags |
-| `emailTemplates` | Email templates — subject, plain text body with field placeholders |
-| `modelDrivenApps` | Model-driven apps — entity list, app settings, role mappings |
-| `connectionReferences` | Connection references — connector name, logical name |
-| `environmentVariables` | Environment variable definitions — type, default value, optional current value |
+```
+tables
+forms
+views
+relationships
+flows
+classicWorkflows
+plugins
+webResources
+securityRoles
+globalChoices
+emailTemplates
+modelDrivenApps
+connectionReferences
+environmentVariables
+```
 
 ## Environment variables — extra options
 
