@@ -20,9 +20,7 @@ DOC_GEN_CONFIG_DIR = $(Build.SourcesDirectory)/config
 
 Copy the sample file from the repo and rename it:
 
-```
 [samples/doc-gen.config.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/doc-gen.config.sample.yml)  →  doc-gen.config.yml (repo root)
-```
 
 The sample file contains every available field with comments explaining what each one does. This page gives you the overview — the detailed pages below cover each section in full.
 

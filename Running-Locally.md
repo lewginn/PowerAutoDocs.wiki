@@ -42,9 +42,7 @@ pac solution unpack --zipfile Flows.zip --folder ./unpacked/Flows
 
 Copy the sample config into your repo root and rename it:
 
-```
 [samples/doc-gen.config.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/doc-gen.config.sample.yml)  →  doc-gen.config.yml
-```
 
 Then fill in the values for your project. See [doc-gen.config.yml](doc-gen.config.yml) for an overview, or jump straight to the section you need:
 
