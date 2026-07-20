@@ -1,6 +1,8 @@
 # Configuration — Component Toggles
 
-The `components` section controls which parts of your solution are included in the generated documentation. All components are enabled by default — you only need this section if you want to turn something off.
+The `components` section controls which parts of your solution are documented. Everything except Power Pages is enabled by default — you only need this section to turn something off (or to turn Power Pages on).
+
+**These toggles gate parsing, not just rendering.** A disabled component is never parsed at all, so turning things off makes runs faster as well as shorter.
 
 ## Config
 
@@ -19,60 +21,73 @@ components:
   emailTemplates: true
   modelDrivenApps: true
   connectionReferences: true
+  powerPages: false           # opt-in — defaults off
 
   environmentVariables:
     enabled: true
     showDefaultValue: true
-    showCurrentValue: false     # see note below
+    showCurrentValue: false   # see the caution below
 ```
 
 ## Available toggles
 
-```
-tables
-forms
-views
-relationships
-flows
-classicWorkflows
-plugins
-webResources
-securityRoles
-globalChoices
-emailTemplates
-modelDrivenApps
-connectionReferences
-environmentVariables
+| Toggle | Default | Notes |
+|---|---|---|
+| `tables` | `true` | Tables are always parsed (the merged model depends on them); the toggle suppresses their output only |
+| `forms` | `true` | |
+| `views` | `true` | |
+| `relationships` | `true` | |
+| `flows` | `true` | Power Automate cloud flows |
+| `classicWorkflows` | `true` | |
+| `plugins` | `true` | |
+| `webResources` | `true` | |
+| `securityRoles` | `true` | |
+| `globalChoices` | `true` | |
+| `emailTemplates` | `true` | |
+| `modelDrivenApps` | `true` | |
+| `connectionReferences` | `true` | |
+| `powerPages` | **`false`** | Power Pages / Portal sites. Opt-in per project. |
+| `environmentVariables` | object | See below |
+
+> **Business Rules have no toggle.** They are always parsed and documented. They *do* have an AI enrichment toggle — see [AI Enrichment](Configuration-AI-Enrichment).
+
+## Power Pages
+
+Power Pages documentation is off by default because it's a large, comparatively new parser and is only relevant to projects that actually have a portal. Turn it on with:
+
+```yaml
+components:
+  powerPages: true
 ```
 
 ## Environment variables — extra options
 
-Environment variables have two additional display options:
-
 ```yaml
 environmentVariables:
   enabled: true
-  showDefaultValue: true    # show the default value column
-  showCurrentValue: false   # show the current (live) value column
+  showDefaultValue: true    # design-time value from the solution XML — low risk
+  showCurrentValue: false   # runtime value — see caution
 ```
 
-> **Caution with `showCurrentValue: true`** — current values are read from your solution export and may contain real runtime data such as connection strings, service URLs, or configuration values. Be careful enabling this if your documentation is shared broadly or stored in a public wiki.
+> ⚠️ **`showCurrentValue` currently defaults to `true`. Set it to `false` explicitly.**
+> Current values are the *runtime* values and routinely contain connection strings, service endpoints and configuration secrets. Publishing them to a wiki that's shared broadly is a real data-exposure risk. The sample config sets it to `false` with a caution comment, so anyone who copies the sample is protected — anyone who hand-writes a config is not.
 
 ## Turning a component off
 
-Set the value to `false`:
-
 ```yaml
 components:
-  emailTemplates: false     # exclude email templates from output
-  globalChoices: false      # exclude global choices from output
+  emailTemplates: false
+  globalChoices: false
 ```
 
-Components that are turned off are completely excluded — they won't appear anywhere in the generated documentation.
+Disabled components are excluded completely — not parsed, and not present anywhere in the output.
 
 ## ERD fine-tuning
 
-The ER diagram on the Data Model page shows relationships between custom entities. If the diagram is too noisy, you can exclude specific entities or relationships:
+The ER diagram on the Data Model page shows relationships between custom entities. Filtering happens in two tiers:
+
+1. Publisher prefix + `parse.excludeStandardRelationships` (see [Parse & Render Options](Configuration-Parse-and-Render)) — this removes the bulk of the noise
+2. The `erd` block — for whatever the first tier misses
 
 ```yaml
 erd:
@@ -83,4 +98,7 @@ erd:
     - cr123_account_cr123_auditlog
 ```
 
-`excludeStandardRelationships: true` (the default) automatically filters out all standard Dataverse relationships — only custom relationships are shown.
+| Field | What it drops |
+|---|---|
+| `excludeEntities` | Entity logical names — removes the entity and all its edges |
+| `excludeRelationships` | Relationship schema names — removes specific edges only |

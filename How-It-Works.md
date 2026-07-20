@@ -6,9 +6,9 @@ PowerAutoDocs reads your Power Platform solution files and generates documentati
 
 ### Running locally
 
-You run PowerAutoDocs from your own machine using a single command. This is useful when you're setting things up for the first time, testing your config, or generating a one-off Word or PDF document.
+You run PowerAutoDocs from your own machine using a single command. This is useful when you're setting things up for the first time, testing your config, or generating a one-off Word document.
 
-You need Node.js installed on your machine. The output goes wherever you've configured it — a local folder for Word/PDF, or straight to your ADO Wiki.
+You need Node.js 22 or later. The output goes wherever you've configured it — a local folder for Word, or straight to your ADO Wiki.
 
 → [Running Locally](Running-Locally)
 
@@ -41,7 +41,17 @@ Unpacked solution XML / JSON
         ↓
     MarkdownSerializer  →  ADO Wiki (published via REST API)
     DocxSerializer      →  Word .docx file
-    PdfSerializer       →  PDF file
+    PdfSerializer       →  PDF file (deprecated)
 ```
 
-The three output formats are independent — you can enable any combination of them in your config.
+The output formats are independent — you can enable any combination of them in your config.
+
+## What makes re-runs cheap
+
+Two things are cached in a single folder (`cache.dir`, default `.powerautodocs-cache`): AI summaries and rendered diagram images. Both are keyed on a hash of the content they were generated from, so an unchanged component is never re-summarised or re-rendered.
+
+On an ADO agent, that folder only survives if you commit it back — which the sample pipeline does for you. See [Caching](Configuration-Caching).
+
+## A note on PDF
+
+PDF output still works (`output.pdf: true` / `--pdf`) but is **deprecated and planned for removal**. Word is the supported document format. Don't build new client setups on PDF.

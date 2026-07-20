@@ -13,9 +13,12 @@
 1. [doc-gen.config.yml](doc-gen.config.yml)
 2. [Solutions](Configuration-Solutions)
 3. [Output Formats](Configuration-Output-Formats)
-4. [Wiki Connection](Configuration-Wiki-Connection)
-5. [Component Toggles](Configuration-Component-Toggles)
-6. [AI Enrichment](Configuration-AI-Enrichment)
+4. [Word Theme](Configuration-Word-Theme)
+5. [Wiki Connection](Configuration-Wiki-Connection)
+6. [Component Toggles](Configuration-Component-Toggles)
+7. [Parse & Render Options](Configuration-Parse-and-Render)
+8. [AI Enrichment](Configuration-AI-Enrichment)
+9. [Caching](Configuration-Caching)
 
 ---
 
@@ -23,3 +26,4 @@
 - [CLI Flags](Reference-CLI-Flags)
 - [Full Config Reference](Reference-Full-Config)
 - [Sample Files](Reference-Sample-Files)
+- [Troubleshooting](Troubleshooting)

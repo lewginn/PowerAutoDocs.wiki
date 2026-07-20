@@ -7,76 +7,106 @@ ADO provides the Node.js environment — nothing needs to be installed on any ma
 ## What you need
 
 - An Azure DevOps project with your solution repo
-- A wiki enabled in the ADO project (go to **Project Settings → Overview → Azure DevOps Wiki** to enable it if not already on)
-- Permission to create pipelines and pipeline variables in ADO
+- A wiki enabled in the ADO project (**Project Settings → Overview → Azure DevOps Wiki**)
+- Permission to create pipelines and pipeline variables
+- Permission to grant the Build Service account Contribute on the repo (for the cache commit-back — see step 4)
 
-## Step 1 — Add the pipeline file
+## The folder layout
 
-Copy the sample pipeline file into your repo:
+The sample pipeline expects a `PowerAutoDocs/` folder at the root of your client repo:
 
-[samples/powerautodocs.pipeline.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/powerautodocs.pipeline.sample.yml)  →  .azuredevops/powerautodocs.yml
+```
+your-repo/
+├── PowerAutoDocs/
+│   ├── powerautodocs.yml            ← the pipeline
+│   ├── doc-gen.config.yml           ← the config
+│   └── .powerautodocs-cache/        ← created and committed by the pipeline
+├── unpacked/
+│   └── MySolution/
+└── ...
+```
 
-Commit and push this file. You don't need to edit it — all the project-specific values come from pipeline variables set in ADO.
+`DOC_GEN_CONFIG_DIR` points the tool at that folder. The command itself still runs from the repo root, so `solutions[].path` and `output.path` stay relative to the repo root.
+
+## Step 1 — Add the pipeline and config files
+
+Copy both sample files into that folder:
+
+| From | To |
+|---|---|
+| [samples/powerautodocs.pipeline.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/powerautodocs.pipeline.sample.yml) | `PowerAutoDocs/powerautodocs.yml` |
+| [samples/doc-gen.config.sample.yml](https://github.com/lewginn/PowerAutoDocs/blob/main/samples/doc-gen.config.sample.yml) | `PowerAutoDocs/doc-gen.config.yml` |
+
+Fill in the config; you don't normally need to edit the pipeline at all. Commit and push both.
 
 ## Step 2 — Register the pipeline in ADO
 
 1. In your ADO project, go to **Pipelines** in the left nav
 2. Click **New pipeline**
-
-   <!-- screenshot: Pipelines page with New pipeline button highlighted -->
-
 3. Select **Azure Repos Git**
 4. Select your repository
 5. Choose **Existing Azure Pipelines YAML file**
-6. Set the path to `.azuredevops/powerautodocs.yml`
-
-   <!-- screenshot: Existing YAML file path selector -->
-
+6. Set the path to `/PowerAutoDocs/powerautodocs.yml`
 7. Click **Continue**, then **Save** (don't run it yet)
 
 ## Step 3 — Add pipeline variables
 
-Pipeline variables are how you pass secrets and configuration to the pipeline without putting them in the YAML file. In your pipeline, click **Edit → Variables** and add the following:
+In your pipeline, click **Edit → Variables** and add:
 
 ### Required
 
-**`WIKI_PAT`**
-A Personal Access Token that gives the pipeline permission to write to your ADO Wiki.
+**`WIKI_PAT`** — a Personal Access Token that lets the pipeline write to your ADO Wiki. Only needed if you are publishing to the wiki.
 
-To create one:
 1. In ADO, click your profile picture (top right) → **Personal access tokens**
 2. Click **New Token**
 3. Give it a name (e.g. `PowerAutoDocs`)
-4. Set the expiry to suit your project
+4. Set an expiry to suit your project
 5. Under **Scopes**, select **Wiki** → **Read & Write**
 6. Click **Create** and copy the token
 
-   <!-- screenshot: PAT scopes screen with Wiki Read & Write selected -->
+Paste it as the value of `WIKI_PAT` and tick **Keep this value secret**.
 
-Paste the token as the value of `WIKI_PAT` in your pipeline variables. Tick **Keep this value secret**.
-
-<!-- screenshot: pipeline Variables panel with WIKI_PAT added and secret ticked -->
+`DOC_GEN_CONFIG_DIR` is already set inside the pipeline YAML (`$(Build.SourcesDirectory)/PowerAutoDocs`) — you only need a variable for it if you put the config somewhere else.
 
 ### Optional
 
 | Variable | When to add | Notes |
 |---|---|---|
-| `POWERAUTODOCS_VERSION` | If you want to pin a specific version | e.g. `1.4.0`. Leave blank to always use the latest. |
-| `ANTHROPIC_API_KEY` | If using AI enrichment with Anthropic | Tick **Keep this value secret** |
-| `AZURE_OPENAI_API_KEY` | If using AI enrichment with Azure OpenAI | Tick **Keep this value secret** |
-| `AZURE_OPENAI_ENDPOINT` | If using AI enrichment with Azure OpenAI | Your Azure OpenAI resource endpoint URL |
+| `POWERAUTODOCS_VERSION` | To pin a version | e.g. `1.6.0`. Defaults to `latest`. Pinning is recommended for client projects. |
+| `ANTHROPIC_API_KEY` | AI enrichment via Anthropic | Mark secret |
+| `AZURE_OPENAI_API_KEY` | AI enrichment via Azure OpenAI | Mark secret. Not needed with managed identity. |
+| `AZURE_OPENAI_ENDPOINT` | AI enrichment via Azure OpenAI | Your resource endpoint URL |
 
-> Secret variables are not automatically passed through to script steps in ADO — they need to be explicitly mapped. The sample pipeline already handles this correctly, so as long as you're using it as your base you don't need to change anything.
+> The variable *names* must match whatever you set as `apiKeyEnv` / `endpointEnv` in your config. `ANTHROPIC_API_KEY` and friends are just the sample's conventions — nothing in the tool hardcodes them.
 
-## Step 4 — Run the pipeline
+> **Secret variables are not automatically visible to script steps in ADO.** They must be mapped through an explicit `env:` block. The sample pipeline already does this in step 3 — if you write your own, don't forget it, or the provider throws "environment variable X is not set".
 
-Go back to your pipeline and click **Run pipeline**. For the first run, select **Manual trigger** and run it against your main branch.
+## Step 4 — Grant the Build Service Contribute permission
 
-Check the pipeline logs to confirm it completes successfully. If you have `wiki: true` in your config, the wiki pages will appear in ADO under **Wiki** in the left nav.
+The pipeline commits the cache folder back to the branch after each run. Without this permission the push fails (the documentation itself still generates fine, but every run pays full AI and diagram-render cost).
+
+**Project Settings → Repos → your repo → Security** → find **"\<Project\> Build Service (\<Org\>)"** → set **Contribute** to **Allow**.
+
+→ [Why the cache is committed](Configuration-Caching#persisting-the-cache-in-ado)
+
+## Step 5 — Run the pipeline
+
+Click **Run pipeline** and run it against your main branch. Check the logs; if `output.wiki: true`, the pages appear under **Wiki** in the left nav.
+
+## What the pipeline does
+
+| Step | What it does |
+|---|---|
+| 0 | Checks out with `persistCredentials: true` so step 4 can push |
+| 1 | Installs Node **24.x** |
+| 2 | Replaces `REDACTED` in `doc-gen.config.yml` with the real `WIKI_PAT` |
+| 3 | Runs `npx powerautodocs@$(POWERAUTODOCS_VERSION)`, mapping AI secrets through `env:` |
+| 4 | Commits `PowerAutoDocs/.powerautodocs-cache/` back to the branch (`[skip ci]`) |
+| 5 | Publishes `output/solution-documentation.docx` as a pipeline artifact |
 
 ## Trigger options
 
-The sample pipeline is set to manual trigger by default. You can change this by editing the `trigger` section of the pipeline YAML:
+The sample pipeline is manual-trigger only. Edit the `trigger` section to change that:
 
 **Manual only (default)**
 ```yaml
@@ -102,9 +132,4 @@ schedules:
     always: true
 ```
 
-## Config file location
-
-By default the pipeline looks for `doc-gen.config.yml` in the repo root. If yours is somewhere else, add `DOC_GEN_CONFIG_DIR` to your pipeline variables and set it to the directory containing the config file:
-
-```
-DOC_GEN_CONFIG_DIR = $(Build.SourcesDirectory)/config
+> If you enable a push trigger, note that step 4's cache commit uses `[skip ci]` so it won't re-trigger the pipeline in a loop.
