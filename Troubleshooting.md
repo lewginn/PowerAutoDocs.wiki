@@ -53,7 +53,17 @@ ADO does not expose secret pipeline variables to script steps automatically. The
 
 ## Every pipeline run costs full AI price
 
-The cache isn't persisting. Agents are ephemeral, so the commit-back step (step 4) is what carries the cache between runs — and it needs the ADO **Build Service** account to have **Contribute** on the repo. Without that the push fails while the run itself still reports success. See [Caching](Configuration-Caching#persisting-the-cache-in-ado).
+The cache isn't persisting. Agents are ephemeral, so the commit-back step (step 4) is what carries the cache between runs — and it needs the ADO **Build Service** account to have **Contribute** on the repo. See [Caching](Configuration-Caching#persisting-the-cache-in-ado).
+
+## "TF401027: You need the Git 'GenericContribute' permission"
+
+The cache commit-back step (step 4) cannot push. `GenericContribute` is what the **Contribute** permission is called on the wire, so this is the permission error above wearing a different name — the commit succeeds locally and only the `git push` is rejected, with a `403`.
+
+Fix it at **Project Settings → Repos → your repo → Security** → select **"\<Project\> Build Service (\<Org\>)"** → set **Contribute** to **Allow**. Grant only that: the step does a plain fast-forward push, so *Force push*, *Bypass policies* and *Delete or disable repository* should stay unset.
+
+Beware the display: inheritance being **On** does not mean Contribute is granted. Check that specific row reads `Allow` — neighbouring rows may show `Allow (inherited)` while Contribute reads `Not set`.
+
+Your documentation is unaffected — the wiki publish and Word build both complete before this step runs. Only caching is lost, so the next run re-pays for every AI summary and re-renders every diagram.
 
 ## Environment variable values are showing sensitive data in the wiki
 

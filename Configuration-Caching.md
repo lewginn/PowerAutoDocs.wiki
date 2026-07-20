@@ -39,14 +39,18 @@ The sample pipeline solves this by committing the cache folder back to the branc
 ```yaml
 git add -f PowerAutoDocs/.powerautodocs-cache/
 git commit -m "chore: update powerautodocs cache [skip ci]"
-git push origin HEAD:$(Build.SourceBranchName)
+git fetch origin "$(Build.SourceBranch)"
+git rebase FETCH_HEAD
+git push origin "HEAD:$(Build.SourceBranch)"
 ```
 
 This requires:
 - `persistCredentials: true` on the checkout step (step 0 in the sample)
 - The ADO **Build Service** account having **Contribute** on the repo
 
-Without the permission, the push fails with a permissions error. The documentation itself still generates fine — you just silently lose caching, and cost.
+Without the permission the push is rejected with `TF401027: You need the Git 'GenericContribute' permission`. The documentation itself is generated and published regardless — you lose caching, and cost. The step is `continueOnError: true`, so it logs a warning naming the permission rather than reddening a run whose documentation published fine.
+
+> **Push to `$(Build.SourceBranch)`, not `$(Build.SourceBranchName)`.** The latter is only the *last path segment* of the ref: on a branch named `feature/docs` it resolves to `docs`, and the cache is pushed to a new `docs` branch with no error at all. Both forms agree on `main`, so this stays invisible until someone runs the pipeline on a nested branch name. The `fetch`/`rebase` matters too — a long multi-solution run gives another commit time to land, which would otherwise make this push a rejected non-fast-forward.
 
 ### Side effects worth knowing
 

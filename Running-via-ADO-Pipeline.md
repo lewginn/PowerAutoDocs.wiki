@@ -87,6 +87,10 @@ The pipeline commits the cache folder back to the branch after each run. Without
 
 **Project Settings → Repos → your repo → Security** → find **"\<Project\> Build Service (\<Org\>)"** → set **Contribute** to **Allow**.
 
+Grant only Contribute — the step does a plain fast-forward push, so *Force push*, *Bypass policies* and *Delete or disable repository* stay unset.
+
+> **Inheritance being On is not the same as Contribute being granted.** Check that specific row reads `Allow`; neighbouring rows can show `Allow (inherited)` while Contribute reads `Not set`. If it is missing, the push is rejected with `TF401027: You need the Git 'GenericContribute' permission` — `GenericContribute` is Contribute's on-the-wire name.
+
 → [Why the cache is committed](Configuration-Caching#persisting-the-cache-in-ado)
 
 ## Step 5 — Run the pipeline
