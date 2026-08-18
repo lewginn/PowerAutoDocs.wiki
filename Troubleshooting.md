@@ -30,6 +30,26 @@ Fixes:
 
 Do **not** run `npx puppeteer browsers install chrome` — that reimposes the ~250MB per-run download the setup exists to avoid.
 
+## The Word document has none of my company branding
+
+The template was not picked up. `wordTemplate` goes under `output:`, and its path is resolved relative to `doc-gen.config.yml` rather than the working directory. A path that does not exist fails the run naming the **absolute** path it looked for, so if you saw no error at all, the key itself is not being read — check its indentation.
+
+If you are pointing at the right path, check it is the file you think it is. A prepared template and an unprepared original look identical in a file browser; the tells are the file size and whether the document contains `{{content}}`.
+
+## "The Word template has N sections and no {{content}} placeholder"
+
+Multi-section templates are refused rather than flattened, because section breaks cannot be dropped without losing the layout they create. Open the template in Word and type `{{content}}` on its own line where the documentation should begin.
+
+## My template's sample text is in the generated document
+
+You added a `{{content}}` placeholder, which tells PowerAutoDocs to preserve everything around it — including the sample body. Delete the parts you do not want in every document. Without a placeholder the whole body is replaced automatically.
+
+## Bulleted lists came out numbered 1, 1.1, 1.1.1
+
+A version before this was fixed. A Word list is a reference into the template's own numbering definitions, and a template whose first numbering definition is a numbered list turned every bullet into one. Update to a version that includes the company-template support.
+
+If you see it on a current version, check `wordTemplateStyles.bullet` names a **bullet** style rather than a numbered one — a numbered style counts continuously across the whole document.
+
 ## A diagram change had no effect
 
 The diagram cache is keyed only on the Mermaid **source text**. Changes to render settings don't invalidate it. Delete `<cache.dir>/diagrams/` and re-run. See [Caching](Configuration-Caching#diagram-cache-gotcha).

@@ -32,6 +32,8 @@ output:
 | `wordDiagrams` | boolean | `true` | Render Mermaid diagrams to PNG and embed them in the `.docx`. Needs a Chrome-family browser; degrades to a warning (not a failure) if none is found. |
 | `pdf` | boolean | `false` | Deprecated |
 | `pdfFilename` | string | `solution-documentation.pdf` | |
+| `wordTemplate` | string | *(absent)* | Render into your own branded Word template — see [Company Word Template](Configuration-Word-Template) |
+| `wordTemplateStyles` | object | *(absent)* | Which of the template's named styles to borrow — see [Company Word Template](Configuration-Word-Template) |
 | `wordTheme` | object | *(absent)* | Branding for the `.docx` — see [Word Theme](Configuration-Word-Theme) |
 
 > **`wiki` and `word` both default to `true`.** A run with no config file at all still attempts a wiki publish and a Word build.

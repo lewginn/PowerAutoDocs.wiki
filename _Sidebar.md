@@ -13,12 +13,13 @@
 1. [doc-gen.config.yml](doc-gen.config.yml)
 2. [Solutions](Configuration-Solutions)
 3. [Output Formats](Configuration-Output-Formats)
-4. [Word Theme](Configuration-Word-Theme)
-5. [Wiki Connection](Configuration-Wiki-Connection)
-6. [Component Toggles](Configuration-Component-Toggles)
-7. [Parse & Render Options](Configuration-Parse-and-Render)
-8. [AI Enrichment](Configuration-AI-Enrichment)
-9. [Caching](Configuration-Caching)
+4. [Company Word Template](Configuration-Word-Template)
+5. [Word Theme](Configuration-Word-Theme)
+6. [Wiki Connection](Configuration-Wiki-Connection)
+7. [Component Toggles](Configuration-Component-Toggles)
+8. [Parse & Render Options](Configuration-Parse-and-Render)
+9. [AI Enrichment](Configuration-AI-Enrichment)
+10. [Caching](Configuration-Caching)
 
 ---
 

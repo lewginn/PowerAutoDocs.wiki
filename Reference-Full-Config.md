@@ -23,7 +23,16 @@ Every field in `doc-gen.config.yml`, with its default. For the reasoning behind 
 | `wordDiagrams` | boolean | `true` |
 | `pdf` | boolean | `false` — deprecated |
 | `pdfFilename` | string | `solution-documentation.pdf` |
+| `wordTemplate` | string | *(absent → build from the theme)* |
+| `wordTemplateStyles` | object | *(absent)* |
 | `wordTheme` | object | *(absent → default theme)* |
+
+### `output.wordTemplateStyles` — [details](Configuration-Word-Template)
+
+| Field | Default |
+|---|---|
+| `table` | *(absent → tables styled by `wordTheme`)* |
+| `bullet` | *(absent → ●/○/▪ cycle by nesting depth)* |
 
 ### `output.wordTheme` — [details](Configuration-Word-Theme)
 

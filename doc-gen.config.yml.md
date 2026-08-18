@@ -44,7 +44,7 @@ The sample contains every available field with comments explaining each one.
 | Section | What it controls |
 |---|---|
 | `solutions` | Which unpacked solution folders to read from |
-| `output` | Which formats to generate and where to write files (incl. `wordTheme`) |
+| `output` | Which formats to generate and where to write files (incl. `wordTemplate` and `wordTheme`) |
 | `parse` | What the parsers keep — column and relationship filtering |
 | `render` | How components are presented (form layout) |
 | `components` | Which component types to include |

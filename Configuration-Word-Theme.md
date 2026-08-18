@@ -4,6 +4,8 @@
 
 **Word-scoped only.** The PDF output is unthemed.
 
+**Using a company template?** See [Company Word Template](Configuration-Word-Template). The two compose rather than competing: the template wins fonts, heading styles and page setup, and this fills only what Word cannot express. Note that with a template in use, every field marked *derived* below falls back to neutral grey instead of `accentColor`, so a default brand colour cannot bleed into a document carrying someone else's. Fields you set explicitly are always honoured.
+
 ## The common case
 
 Most projects only need one line — a brand colour. Headings, table headers, row banding, rules and code colour are all derived from it:

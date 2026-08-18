@@ -2,7 +2,7 @@
 
 Automated as-built documentation generator for Power Platform solutions. Reads unpacked solution XML from Git and publishes structured, cross-linked documentation to an Azure DevOps Wiki and/or a Word document.
 
-Latest version: **1.6.0** · Requires **Node.js 22 or later**
+Latest version: **1.6.2** · Requires **Node.js 22 or later**
 
 ---
 
@@ -21,7 +21,8 @@ Latest version: **1.6.0** · Requires **Node.js 22 or later**
 | [doc-gen.config.yml](doc-gen.config.yml) | Overview of the config file — where it lives and how it's loaded |
 | [Solutions](Configuration-Solutions) | Pointing PowerAutoDocs at your unpacked solution files |
 | [Output Formats](Configuration-Output-Formats) | Wiki and Word — enabling and configuring each |
-| [Word Theme](Configuration-Word-Theme) | Branding the `.docx` output |
+| [Company Word Template](Configuration-Word-Template) | Rendering the `.docx` into your own branded Word template |
+| [Word Theme](Configuration-Word-Theme) | Branding the `.docx` output without a template |
 | [Wiki Connection](Configuration-Wiki-Connection) | Connecting to your ADO Wiki, creating a PAT |
 | [Component Toggles](Configuration-Component-Toggles) | Controlling which components are included in the output |
 | [Parse & Render Options](Configuration-Parse-and-Render) | Column filtering, relationship filtering, form layout |
